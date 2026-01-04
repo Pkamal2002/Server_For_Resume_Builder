@@ -1,0 +1,21 @@
+import OpenAI from "openai";
+
+// const ai = new OpenAI({
+//     apiKey: process.env.OPENAI_API_KEY,
+//     baseURL: process.env.BASE_URL
+// });
+
+// export default ai;
+
+// import OpenAI from "openai";
+const ai = new OpenAI({
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: process.env.BASE_URL,
+});
+export default ai;
+
+// const response = await client.responses.create({
+//     model: "openai/gpt-oss-20b",
+//     input: "Explain the importance of fast language models",
+// });
+// console.log(response.output_text);
