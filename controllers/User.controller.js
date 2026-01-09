@@ -1,7 +1,7 @@
 // import * as res from 'express/lib/response';
 import User from '../models/User.model.js';
 import bcrypt from 'bcrypt';
-import * as jwt from 'jsonwebtoken';
+import  jwt from 'jsonwebtoken';
 import Resume from '../models/Resume.model.js';
 
 
@@ -14,7 +14,7 @@ const generateToken = (userId)=>{
 // controller for user registration
 // POST: /api/users/register
 
-export const registerUser = async () => {
+export const registerUser = async (req,res) => {
     try {
         const {name, email, password} = req.body;
         // check required fields
@@ -27,7 +27,7 @@ export const registerUser = async () => {
             return res.status(400).json({message: "User already exists"})
         }
         // create new user
-        const hashedPassword = bcrypt.hash(password, 10)
+        const hashedPassword = await bcrypt.hash(password, 10)
         const newUser = await User.create({
             name,
             email,
